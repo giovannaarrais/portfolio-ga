@@ -615,8 +615,8 @@
 
 .about-panel {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
-    gap: clamp(3rem, 8vw, 7rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(3rem, 7vw, 6rem);
     align-items: center;
     padding: 0 2rem;
 }
@@ -669,9 +669,9 @@
     transform: translateY(-2px);
 }
 
-.about-technologies {
+.about-timeline-wrapper {
     position: relative;
-    padding-left: clamp(1.5rem, 4vw, 4.5rem);
+    padding-left: clamp(1.5rem, 4vw, 4rem);
 }
 
 .about-divider {
@@ -753,6 +753,97 @@
     line-height: 1.45;
 }
 
+.about-timeline {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.about-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.7rem;
+    bottom: 0.7rem;
+    left: calc(5.2rem + 1rem);
+    width: 1px;
+    background: linear-gradient(
+        180deg,
+        rgba(192, 132, 252, 0.65) 0%,
+        rgba(192, 132, 252, 0.25) 75%,
+        rgba(192, 132, 252, 0.08) 100%
+    );
+}
+
+.about-timeline-item {
+    display: grid;
+    grid-template-columns: 5.2rem 2rem minmax(0, 1fr);
+    align-items: start;
+}
+
+.about-timeline-year {
+    text-align: right;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: #fff;
+    padding-top: 0.1rem;
+}
+
+.about-timeline-item.is-current .about-timeline-year {
+    color: #c084fc;
+}
+
+.about-timeline-marker {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 1.7rem;
+}
+
+.about-timeline-dot {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.85) 28%,
+        transparent 34%
+    );
+}
+
+.about-timeline-item.is-current .about-timeline-dot {
+    border-color: #c084fc;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.55);
+    background: radial-gradient(
+        circle,
+        #e9d5ff 0%,
+        #c084fc 36%,
+        transparent 44%
+    );
+}
+
+.about-timeline-badge {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(192, 132, 252, 0.55);
+    border-radius: 9999px;
+    background: rgba(136, 56, 177, 0.2);
+    padding: 0.18rem 0.55rem;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e9d5ff;
+}
+
 @media (max-width: 767px) {
     .about-panel {
         grid-template-columns: 1fr;
@@ -760,8 +851,9 @@
         padding: 3.5rem 1.5rem;
     }
 
-    .about-technologies {
+    .about-timeline-wrapper {
         padding-left: 0;
+        padding-top: 2rem;
     }
 
     .about-divider {
@@ -777,8 +869,19 @@
             transparent
         );
     }
+}
 
-    .about-tech-heading {
-        padding-top: 2rem;
+@media (max-width: 480px) {
+    .about-timeline::before {
+        left: calc(3.8rem + 1rem);
+    }
+
+    .about-timeline-item {
+        grid-template-columns: 3.8rem 2rem minmax(0, 1fr);
+        column-gap: 0.45rem;
+    }
+
+    .about-timeline-year {
+        font-size: 1.2rem;
     }
 }

@@ -1,44 +1,36 @@
 import { InfosAboutMe } from "@/data/personalInfos/get";
-import { ArrowUpRight, Code, Code2, Database, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Container from "../Container/container";
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
-import Image from "next/image";
+
+const timeline = [
+    {
+        id: 1,
+        year: "2024",
+        category: "Graduação",
+        title: "Análise e Desenvolvimento de Sistemas",
+        meta: "Curso Superior de Tecnologia (CST) · jan. de 2024 – jan. de 2026",
+        current: false,
+    },
+    {
+        id: 2,
+        year: "2026",
+        category: "Pós-graduação",
+        title: "Desenvolvimento Full Stack e Cloud Computing",
+        meta: "Information Technology · nov. de 2026 – nov. de 2027",
+        current: true,
+    },
+    {
+        id: 3,
+        year: "2026",
+        category: "Pós-graduação",
+        title: "Inteligência Artificial",
+        meta: "Artificial Intelligence · nov. de 2026 – nov. de 2027",
+        current: true,
+    },
+];
 
 const About = async () => {
     const info = await InfosAboutMe();
-
-    const stacks = [
-        {
-            id: 1,
-            name: "Front-End",
-            descricao:
-                "Interfaces modernas e responsivas com foco na experiência do usuário.",
-            color: "text-sky-700 bg-sky-800/25",
-            icon: <Code />,
-        },
-        {
-            id: 2,
-            name: "Back-End",
-            descricao:
-                "Sistemas seguros e escaláveis, com arquiteturas bem estruturadas.",
-            color: "text-purple-700 bg-purple-800/25",
-            icon: <Database />,
-        },
-        {
-            id: 3,
-            name: "Qualidade",
-            descricao:
-                "Código limpo, versionamento com Git e práticas ágeis de desenvolvimento",
-            color: "text-green-700 bg-green-800/25",
-            icon: <Star />,
-        },
-    ];
 
     return (
         <section className="about-section mx-5 rounded-[4rem]" id="sobre">
@@ -46,11 +38,11 @@ const About = async () => {
                 <div className="about-panel">
                     <div className="about-copy">
                         <h5 className="eyebrow mb-5 flex items-center gap-2">
-                            <Star size={16} /> Sobre mim
+                            Sobre mim
                         </h5>
-                        <h1 className="text-[clamp(2rem,4.6vw,3rem)] leading-[1.02] font-bold tracking-[-0.045em] text-[var(--skills-ink)]">
+                        <h1 className="text-[clamp(2rem,4.6vw,3rem)] leading-[1.02] font-bold tracking-[-0.045em] text-white">
                             Prazer em{" "}
-                            <span className="text-[var(--purple)] font-editorial text-[1.14em] font-normal tracking-[-0.01em] italic">
+                            <span className="font-editorial text-[1.14em] font-normal tracking-[-0.01em] text-[var(--purple)] italic">
                                 conhecê-lo!
                             </span>
                         </h1>
@@ -65,39 +57,55 @@ const About = async () => {
                         </a>
                     </div>
 
-                    <div className="about-technologies">
+                    <div className="about-timeline-wrapper">
                         <div className="about-divider" aria-hidden="true" />
-                        <div className="about-tech-heading">
-                            <Code2 size={18} />
-                            <span>Áreas de Atuação</span>
-                        </div>
-                        <div className="about-tech-list">
-                            {stacks.map((stack) => (
-                                <Card
-                                    className="about-tech-card"
-                                    key={stack.id}
-                                >
-                                    <CardHeader className="about-tech-icon">
-                                        {stack.icon}
-                                    </CardHeader>
-                                    <CardContent className="p-0">
-                                        <CardTitle>{stack.name}</CardTitle>
-                                        <CardDescription>
-                                            {stack.descricao}
-                                        </CardDescription>
-                                    </CardContent>
-                                </Card>
-                            ))}
 
-                            {/* <Image
-                                src="/backgrounds/ellipses-bg.svg"
-                                alt="Ellipses"
-                                width={400}
-                                height={620}
-                                priority
-                                className="absolute z-[-1] opacity-30"
-                            /> */}
-                        </div>
+                        <h2 className="mb-8 text-[clamp(1.75rem,3vw,2.2rem)] leading-tight font-bold tracking-[-0.03em] text-white">
+                            Minha{" "}
+                            <span className="font-editorial text-[1.15em] font-normal tracking-[-0.01em] text-[#c084fc] italic">
+                                trajetória
+                            </span>
+                        </h2>
+
+                        <ol className="about-timeline">
+                            {timeline.map((item) => (
+                                <li
+                                    key={item.id}
+                                    className={`about-timeline-item ${item.current ? "is-current" : ""}`}
+                                >
+                                    <span className="about-timeline-year me-3">
+                                        {item.year}
+                                    </span>
+
+                                    <span
+                                        className="about-timeline-marker"
+                                        aria-hidden="true"
+                                    >
+                                        <span className="about-timeline-dot" />
+                                    </span>
+
+                                    <div className="about-timeline-content ms-3">
+                                        <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                                            <span className="font-secondary text-[10.5px] tracking-[0.14em] text-[#c084fc] uppercase">
+                                                {item.category}
+                                            </span>
+                                            {item.current && (
+                                                <span className="about-timeline-badge font-secondary">
+                                                    Em andamento
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <h3 className="text-[1.05rem] leading-snug font-bold tracking-[-0.015em] text-white sm:text-[1.14rem]">
+                                            {item.title}
+                                        </h3>
+                                        <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/62 sm:text-[13px]">
+                                            {item.meta}
+                                        </p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
                     </div>
                 </div>
             </Container>

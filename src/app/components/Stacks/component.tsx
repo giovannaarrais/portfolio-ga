@@ -80,9 +80,6 @@ const Stacks = async () => {
                 {/* Editorial header */}
                 <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                     <div className="md:max-w-xl">
-                        <p className="font-secondary mb-4 text-[11px] tracking-[0.18em] text-[var(--skills-muted-soft)] uppercase">
-                            03 &nbsp;STACK / FERRAMENTAS
-                        </p>
                         <h2 className="text-[clamp(2.4rem,4.6vw,3.5rem)] leading-[1.02] font-bold tracking-[-0.045em] text-[var(--skills-ink)]">
                             Meu repertório
                             <br />

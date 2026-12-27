@@ -17,7 +17,7 @@ const Apresentacao = async () => {
         >
             <Container classExtra="!pb-0 !pt-0 relative">
                 <div className="relative flex h-screen min-h-[610px] items-end justify-between mb-0">
-                    <div className="relative z-10 order-2 flex h-screen flex-col items-center justify-center space-y-6 text-center order-1 lg:text-left">
+                    <div className="relative z-10 order-2 flex h-screen flex-col items-start justify-center space-y-6 text-center order-1 lg:text-left">
                         <p className="eyebrow flex items-center justify-center gap-2 lg:justify-start">
                             Disponível para novos
                             projetos
@@ -25,7 +25,7 @@ const Apresentacao = async () => {
                         <p className="text-muted-foreground max-w-[230px] text-sm leading-relaxed max-lg:mx-auto">
                             {info?.bio}
                         </p>
-                        <div className="hero-social flex justify-center gap-4 lg:justify-start">
+                        <div className="hero-social flex justify-center mx-auto gap-4 lg:justify-start">
                             {social
                                 .filter((link) => link.isActive)
                                 .map((link) => (
@@ -49,7 +49,7 @@ const Apresentacao = async () => {
                         </div>
                     </div>
                     
-                    <div className="relative z-10 order-3 flex h-screen flex-col items-center justify-center space-y-5 text-center lg:text-right">
+                    <div className="relative z-10 order-3 flex h-screen flex-col items-center justify-center space-y-5 text-center lg:text-right mb-8">
                         <p className="eyebrow">Desenvolvimento & design</p>
                         <p className="text-muted-foreground max-w-[220px] text-sm leading-relaxed max-lg:mx-auto lg:ml-auto">
                             Interfaces digitais pensadas para unir clareza,
