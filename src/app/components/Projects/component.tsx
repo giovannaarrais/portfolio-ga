@@ -5,7 +5,9 @@ import Link from "next/link";
 
 const Projects = async () => {
     const projects = await ProjectsCompleted();
-    const activeProjects = projects.filter((project) => project.isActive);
+    const activeProjects = projects.filter(
+        (project) => project.isActive && project.isFeatured,
+    );
 
     return (
         <section id="projetos" className="project-stage text-white">

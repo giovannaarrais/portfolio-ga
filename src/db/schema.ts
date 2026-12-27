@@ -51,6 +51,7 @@ export const projects = pgTable("projects", {
     urlGithub: text('url_github').notNull(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     isActive: boolean('is_active').default(true).notNull(),
+    isFeatured: boolean('is_featured').default(false).notNull(),
 })
 // RELATION PROJECTS <-> TECHNOLOGIES
 export const projectsTechnologies = pgTable(
