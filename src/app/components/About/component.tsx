@@ -48,9 +48,9 @@ const About = async () => {
                         <h5 className="eyebrow mb-5 flex items-center gap-2">
                             <Star size={16} /> Sobre mim
                         </h5>
-                        <h1 className="about-title section-title max-w-3xl text-white lg:text-5xl!">
+                        <h1 className="text-[clamp(2rem,4.6vw,3rem)] leading-[1.02] font-bold tracking-[-0.045em] text-[var(--skills-ink)]">
                             Prazer em{" "}
-                            <span className="text-[var(--purple)]">
+                            <span className="text-[var(--purple)] font-editorial text-[1.14em] font-normal tracking-[-0.01em] italic">
                                 conhecê-lo!
                             </span>
                         </h1>

@@ -34,7 +34,7 @@ const Stacks = async () => {
             description:
                 "Interfaces responsivas, componentes e experiências consistentes.",
             items: stacksFront,
-            positionClass: "lg:absolute lg:top-[30px] lg:left-0 lg:w-[275px]",
+            positionClass: "md:absolute md:top-[30px] md:left-0 md:w-[275px]",
         },
         {
             id: "backend",
@@ -43,7 +43,7 @@ const Stacks = async () => {
             description:
                 "Integrações, regras de negócio e persistência de dados.",
             items: stacksBack,
-            positionClass: "lg:absolute lg:top-[64px] lg:right-0 lg:w-[275px]",
+            positionClass: "md:absolute md:top-[64px] md:right-0 md:w-[275px]",
         },
         {
             id: "tools",
@@ -53,7 +53,7 @@ const Stacks = async () => {
                 "Prototipação, automações e novas possibilidades no fluxo de desenvolvimento.",
             items: stacksLab,
             positionClass:
-                "lg:absolute lg:bottom-[14px] lg:left-[56%] lg:-translate-x-[18%] lg:w-[330px]",
+                "md:absolute lg:bottom-[14px] lg:left-[56%] lg:-translate-x-[18%] md:w-[330px]  md:bottom-[-60px] md:left-[30%]",
         },
     ].filter((card) => card.items.length > 0);
 
@@ -78,12 +78,12 @@ const Stacks = async () => {
 
             <div className="mx-auto max-w-[1160px] px-6 pt-12 pb-8 sm:pt-16 lg:px-10 lg:pt-20">
                 {/* Editorial header */}
-                <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                    <div className="max-w-xl">
+                <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                    <div className="md:max-w-xl">
                         <p className="font-secondary mb-4 text-[11px] tracking-[0.18em] text-[var(--skills-muted-soft)] uppercase">
                             03 &nbsp;STACK / FERRAMENTAS
                         </p>
-                        <h2 className="text-[clamp(2.4rem,4.6vw,4.15rem)] leading-[1.02] font-bold tracking-[-0.045em] text-[var(--skills-ink)]">
+                        <h2 className="text-[clamp(2.4rem,4.6vw,3.5rem)] leading-[1.02] font-bold tracking-[-0.045em] text-[var(--skills-ink)]">
                             Meu repertório
                             <br />
                             em{" "}
@@ -93,7 +93,7 @@ const Stacks = async () => {
                         </h2>
                     </div>
 
-                    <p className="max-w-[300px] text-[13px] leading-[1.68] text-[var(--skills-muted)] lg:mb-2">
+                    <p className="md:max-w-[300px] text-[13px] leading-[1.68] text-[var(--skills-muted)] lg:mb-2">
                         Não acredito em colecionar tecnologias. Gosto de
                         escolher a ferramenta certa para cada desafio e
                         continuar aprendendo no caminho.
@@ -190,7 +190,7 @@ const Stacks = async () => {
                 </div>
 
                 {/* Bottom hairline rule */}
-                <div className="mt-12 flex items-center gap-4 lg:mt-6">
+                <div className="mt-12 flex items-center gap-4 lg:mt-6 md:mt-30">
                     <span className="font-secondary shrink-0 text-[10px] tracking-[0.16em] text-[var(--skills-muted-soft)] uppercase">
                         O que sei hoje
                     </span>

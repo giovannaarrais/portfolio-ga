@@ -22,7 +22,7 @@ export default async function Header() {
         <header id="header" className="fixed inset-x-0 top-0 z-50 p-3 sm:p-5">
             <nav className="nav-pill mx-auto flex max-w-5xl items-center justify-between rounded-full px-4 py-2 sm:px-5">
                 <Logo />
-                <div className="hidden items-center gap-6 lg:flex">
+                <div className="hidden items-center gap-6 md:flex">
                     {items.map((item) => (
                         <a
                             className="nav-link text-xs font-medium"
