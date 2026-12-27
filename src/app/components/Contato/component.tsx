@@ -1,24 +1,10 @@
-import { Badge } from "@/components/ui/badge";
 import { InfosAboutMe } from "@/data/personalInfos/get";
 import { SocialLinks } from "@/data/Social/get";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import * as Icons from "lucide-react";
-import Container from "../Container/container";
-import DynamicIcon from "../DynamicIcon/component";
-import {
-    Card,
-    CardAction,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from "@/components/ui/card";
 import FormContato from "./components/form";
-import CardStack from "../Stacks/components/cardStack";
-import Link from "next/link";
 import SocialComponent from "./components/socialLinks";
-import Image from "next/image";
+import CopyEmail from "./components/copyEmail";
 
 export const lucideMap = {
     Github: Icons.Github,
@@ -30,70 +16,111 @@ export const lucideMap = {
 
 const Contato = async () => {
     const [info, social] = await Promise.all([InfosAboutMe(), SocialLinks()]);
+    const activeSocial = social.filter((link) => link.isActive);
+    const emailPublic = info?.emailPublic;
+    const location = info?.location || "Brasil";
 
     return (
-        <section id="contato" className="bg-[var(--paper)] py-6">
-            <Container>
-                <div className="space-y-8 text-center">
-                    <h5 className="eyebrow mb-5 flex items-center justify-center gap-2">
-                        {" "}
-                        <Icons.PhoneCall size={16} /> Contato
-                    </h5>
-                    <h1 className="section-title mx-auto max-w-4xl">
-                        Vamos trabalhar{" "}
-                        <span className="text-[var(--purple)]"> juntos?</span>
-                    </h1>
+        <section id="contato" className="py-20 sm:py-24 lg:py-28">
+            <div className="mx-auto max-w-[1160px] px-6 lg:px-10">
+                {/* Editorial top banner (inspired by image 1) */}
+                <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end sm:gap-12">
+                    <div className="sm:max-w-3xl">
+                        <h2 className="text-[clamp(2rem,6vw,4.4rem)] leading-[0.94] font-bold tracking-[-0.045em] text-[var(--contact-ink)]">
+                            O próximo projeto
+                            <br />
+                            pode começar
+                            <br />
+                            com{" "}
+                            <span className="font-editorial text-[1.12em] font-normal tracking-[-0.015em] text-[var(--contact-accent)] italic">
+                                um olá.
+                            </span>
+                        </h2>
+                    </div>
 
-                    <p className="text-muted-foreground mx-auto max-w-lg text-lg">
-                        Estou aberta a novas oportunidades e colaborações. Entre
-                        em contato e vamos criar algo incrível!
-                    </p>
+                    <div className="sm:max-w-[290px] lg:mb-3">
+                        <p className="text-[13.5px] leading-[1.68] text-[var(--contact-muted)]">
+                            Se você procura alguém que una pensamento técnico,
+                            cuidado visual e vontade de construir, vamos
+                            conversar.
+                        </p>
+                        <a
+                            href="#contato-form"
+                            className="font-secondary mt-5 inline-flex items-center gap-3 border-b border-[var(--contact-accent)] pb-1.5 text-[11px] tracking-[0.14em] text-[var(--contact-ink)] uppercase transition-colors hover:text-[var(--contact-accent)]"
+                        >
+                            Escreva para mim
+                            <ArrowUpRight
+                                size={13}
+                                className="text-[var(--contact-accent)]"
+                            />
+                        </a>
+                    </div>
                 </div>
 
-                <Card className="soft-card mx-auto flex max-w-5xl flex-col overflow-hidden md:flex-row">
-                    <CardContent className="order-2 flex-1 md:order-1">
-                        <CardDescription className="text-muted-foreground text-md">
-                            Obrigada por visitar meu portfólio! Espero que tenha
-                            gostado do meu trabalho. Para mais informações ou
-                            para discutir uma oportunidade, entre em contato.
-                        </CardDescription>
+                {/* Hairline divider */}
+                <div
+                    aria-hidden="true"
+                    className="my-14 h-px w-full bg-[var(--contact-line)] lg:my-16"
+                />
+
+                {/* Two-column body (inspired by image 2) */}
+                <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    {/* Left: Email + Social links from DB + status */}
+                    <div className="flex flex-col justify-between lg:col-span-6 lg:pt-2">
+                        {emailPublic && (
+                            <div className="border-b border-[var(--contact-line)] pb-8">
+                                <p className="font-secondary text-[10.5px] tracking-[0.18em] text-[var(--contact-muted-soft)] uppercase">
+                                    Email
+                                </p>
+                                <CopyEmail email={emailPublic} />
+                            </div>
+                        )}
+
+                        {activeSocial.length > 0 && (
+                            <div className="flex flex-col">
+                                {activeSocial.map((link) => (
+                                    <SocialComponent
+                                        key={link.id}
+                                        linkUrl={link.url}
+                                        linkId={link.id}
+                                        linkIcon={link.icon}
+                                        linkPlatform={link.platform}
+                                        linkIsActive={link.isActive}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
+                        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[var(--contact-muted)]">
+                            <span className="inline-flex items-center gap-1.5">
+                                <MapPin
+                                    size={15}
+                                    className="text-[var(--contact-muted-soft)]"
+                                />
+                                {location}
+                            </span>
+                            <span className="inline-flex items-center gap-2">
+                                <span
+                                    aria-hidden="true"
+                                    className="h-2 w-2 rounded-full bg-[var(--contact-accent)]"
+                                />
+                                Disponível para oportunidades
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Right: Elevated form card */}
+                    <div className="contact-card rounded-[1.75rem] p-7 sm:p-9 lg:col-span-6">
+                        <p className="max-w-md text-[14px] leading-[1.65] text-[var(--contact-muted)]">
+                            Obrigada por visitar meu portfólio! Para mais
+                            informações ou para discutir uma oportunidade, envie
+                            uma mensagem.
+                        </p>
 
                         <FormContato />
-                    </CardContent>
-
-                    <CardContent className="order-1 mt-0 flex flex-1 flex-col justify-between space-y-3 md:order-2">
-                        <div className="flex flex-col justify-center gap-4">
-                            {social.map((link) => (
-                                <SocialComponent
-                                    key={link.id}
-                                    linkUrl={link.url}
-                                    linkId={link.id}
-                                    linkIcon={link.icon}
-                                    linkPlatform={link.platform}
-                                    linkIsActive={link.isActive}
-                                />
-                            ))}
-                        </div>
-
-                        <div className="space-y-3">
-                            <p className="flex items-center justify-center gap-2 text-center text-xs sm:text-sm">
-                                <Icons.MapPin
-                                    className="text-[var(--purple)]"
-                                    size={18}
-                                />{" "}
-                                Brasil
-                            </p>
-                            <p className="flex items-center justify-center gap-2 text-xs sm:text-sm">
-                                <Icons.Clock
-                                    className="text-[var(--purple)]"
-                                    size={18}
-                                />{" "}
-                                Disponível para oportunidades
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
-            </Container>
+                    </div>
+                </div>
+            </div>
         </section>
     );
 };

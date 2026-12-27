@@ -17,7 +17,7 @@ const Apresentacao = async () => {
         >
             <Container classExtra="!pb-0 !pt-0">
                 <div className="relative flex h-screen min-h-[610px] items-end">
-                    <div className="relative z-10 order-2 flex h-screen flex-col items-center justify-center space-y-6 text-center lg:order-1 lg:text-left">
+                    <div className="relative z-10 order-2 flex h-screen flex-col items-center justify-center space-y-6 text-center order-1 lg:text-left">
                         <p className="eyebrow flex items-center justify-center gap-2 lg:justify-start">
                             <Sparkles size={15} /> Disponível para novos
                             projetos
@@ -48,7 +48,7 @@ const Apresentacao = async () => {
                                 ))}
                         </div>
                     </div>
-                    <div className="relative order-1 mx-auto flex h-[390px] w-full items-end justify-center sm:h-[500px] lg:order-2">
+                    <div className="relative order-1 mx-auto flex h-[390px] w-full items-end justify-center sm:h-[500px] order-2">
                         <Image
                             src="/elements/ellipse.svg"
                             alt=""

@@ -1,10 +1,5 @@
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardTitle,
-} from "@/components/ui/card";
 import DynamicIcon from "../../DynamicIcon/component";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 interface SocialComponentProps {
@@ -14,35 +9,68 @@ interface SocialComponentProps {
     linkIcon: string | null;
     linkPlatform: string | null;
 }
+
+const formatSocialHandle = (url: string, platform: string | null) => {
+    try {
+        const parsed = new URL(url);
+        const path = parsed.pathname.replace(/^\/+|\/+$/g, "");
+        if (!path) return parsed.hostname.replace(/^www\./, "");
+
+        const lowerPlatform = (platform ?? "").toLowerCase();
+        if (lowerPlatform.includes("linkedin")) {
+            return path.startsWith("in/") ? path : `in/${path}`;
+        }
+        if (
+            lowerPlatform.includes("github") ||
+            lowerPlatform.includes("instagram") ||
+            lowerPlatform.includes("twitter") ||
+            lowerPlatform.includes("x")
+        ) {
+            const username = path.split("/")[0];
+            return username.startsWith("@") ? username : `@${username}`;
+        }
+        return path;
+    } catch {
+        return url;
+    }
+};
+
 const SocialComponent = ({
     linkUrl,
     linkIcon,
     linkPlatform,
-    linkId,
-    linkIsActive
+    linkIsActive,
 }: SocialComponentProps) => {
+    if (!linkIsActive) return null;
+
+    const handle = formatSocialHandle(linkUrl, linkPlatform);
+
     return (
-        <>
-            {linkIsActive && (
-                <Link href={linkUrl} target="_blank">
-                    <Card className="py-4 shadow-lg transition-all hover:scale-101 hover:border-sky-400 hover:shadow-sky-500/25">
-                        <CardContent className="flex sm:gap-4 gap-2 sm:px-3 px-2">
-                            <div className="flex max-w-[50px] min-w-[50px] flex-auto items-center justify-center rounded-md bg-sky-600/25 text-sky-500">
-                                <DynamicIcon iconName={linkIcon} size={25}/>
-                            </div>
-                            <div className="flex-auto">
-                                <CardTitle className="mb-1 text-sm">
-                                    {linkPlatform}
-                                </CardTitle>
-                                <CardDescription className="text-xs inline-block" style={{ wordBreak: "break-word" }}>
-                                    {linkUrl}
-                                </CardDescription>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </Link>
-            )}
-        </>
+        <Link
+            href={linkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-social-row flex items-center justify-between gap-4 py-4"
+        >
+            <div className="flex min-w-0 items-center gap-3.5">
+                <span className="contact-social-icon shrink-0 text-[var(--contact-ink)] transition-colors">
+                    <DynamicIcon iconName={linkIcon} size={18} />
+                </span>
+                <span className="truncate text-[14px] font-semibold text-[var(--contact-ink)]">
+                    {linkPlatform}
+                </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-3">
+                <span className="font-secondary hidden text-[11px] tracking-[0.02em] text-[var(--contact-muted-soft)] sm:inline">
+                    {handle}
+                </span>
+                <ArrowUpRight
+                    size={15}
+                    className="contact-social-arrow text-[var(--contact-muted-soft)] transition-all"
+                />
+            </div>
+        </Link>
     );
 };
 
