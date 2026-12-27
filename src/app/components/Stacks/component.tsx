@@ -209,28 +209,11 @@ const Stacks = async () => {
             </div>
 
             {/* Passing skills slider (preserved) */}
-            <div className="relative z-10 py-6 pb-8">
+            <div className="relative z-10 py-6 pb-10">
                 <LoopStacks
                     stacks={activeStacks}
                     fadeOutColor="var(--skills-bg)"
                 />
-            </div>
-
-            {/* Bottom organic wave divider */}
-            <div
-                aria-hidden="true"
-                className="skills-wave-bottom pointer-events-none relative -mb-px w-full overflow-hidden leading-none"
-            >
-                <svg
-                    viewBox="0 0 1440 72"
-                    preserveAspectRatio="none"
-                    className="block h-[42px] w-full sm:h-[58px] lg:h-[68px]"
-                >
-                    <path
-                        d="M0,38 C200,8 420,64 720,44 C1020,24 1240,68 1440,34 L1440,72 L0,72 Z"
-                        fill="currentColor"
-                    />
-                </svg>
             </div>
         </section>
     );

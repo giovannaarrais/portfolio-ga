@@ -153,7 +153,13 @@
     transform: translateY(-3px);
 }
 .project-stage {
-    background: #191817;
+    background:
+        radial-gradient(
+            circle at 72% 18%,
+            rgba(136, 56, 177, 0.16),
+            transparent 42%
+        ),
+        #191817;
     position: relative;
     overflow: hidden;
 }
@@ -161,31 +167,53 @@
     content: "";
     position: absolute;
     inset: 0;
-    opacity: 0.35;
+    opacity: 0.22;
     background: repeating-linear-gradient(
         -40deg,
-        transparent 0 38px,
-        rgba(255, 255, 255, 0.045) 39px 40px
+        transparent 0 42px,
+        rgba(255, 255, 255, 0.03) 43px 44px
     );
     pointer-events: none;
 }
 .project-card {
-    background: #282522;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow: 0 18px 36px rgb(0 0 0 / 0.28);
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease;
+    transition: transform 0.3s ease;
 }
-.project-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--purple);
+.project-image-frame {
+    border-radius: 1rem 1rem 3.25rem 1rem;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.project-card:hover .project-image-frame {
+    border-color: rgba(192, 132, 252, 0.4);
+    box-shadow: 0 28px 65px -20px rgba(136, 56, 177, 0.28);
 }
 .project-image {
-    transition: transform 0.45s ease;
+    transition: transform 0.55s ease;
 }
 .project-card:hover .project-image {
-    transform: scale(1.05);
+    transform: scale(1.045);
+}
+.project-action-circle {
+    align-items: center;
+    border: 1px solid rgba(192, 132, 252, 0.55);
+    border-radius: 9999px;
+    color: #fff;
+    display: inline-flex;
+    height: 2.85rem;
+    justify-content: center;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+    width: 2.85rem;
+}
+.project-action-circle:hover,
+.project-card:hover .project-action-circle {
+    background: var(--purple);
+    border-color: var(--purple);
+    transform: rotate(12deg);
 }
 .purple-button {
     background: var(--purple);
@@ -266,8 +294,11 @@
 .skills-wave-top {
     color: var(--background);
 }
-.skills-wave-bottom {
-    color: #191817;
+.projects-wave-top {
+    color: #f2efe9;
+}
+[data-theme="dark"] .projects-wave-top {
+    color: #141312;
 }
 .skills-orb-halo {
     position: relative;
